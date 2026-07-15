@@ -4,7 +4,6 @@ const { PORT } = require("./config/env.js");
 const express = require("express");
 const cors = require("cors");
 
-
 initializeDatabase();
 
 const app = express();
