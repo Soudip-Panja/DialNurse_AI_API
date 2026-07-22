@@ -5,7 +5,7 @@ const nodemailer = require("nodemailer");
 const Patient = require("../models/patient.model");
 const Otp = require("../models/otp.model");
 const { JWT_SECRET, JWT_EXPIRES_IN } = require("../config/env");
-const { sendEmailOtp } = require("../utils/sendEmail");
+const { sendEmailOtp, sendResetEmail } = require("../utils/sendEmail");
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 const signToken = (id) =>
@@ -167,7 +167,7 @@ const forgotPassword = async (req, res) => {
 
     let emailSent = false;
     try {
-      await sendResetEmail(patient, rawToken, req.headers.origin);
+      await sendResetEmail(patient.email, rawToken, req.headers.origin, false);
       emailSent = true;
     } catch (emailErr) {
       console.warn("Email send failed:", emailErr.message);
